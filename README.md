@@ -19,6 +19,15 @@ cd core && cargo test
 gradle assembleDebug
 ```
 
+## الإصدارات (Releases)
+
+إنشاء tag يبدأ workflow الإصدار، يبني نسخة release ويضيف الـ APK وملف SHA256SUMS إلى GitHub Release:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
 ## البناء عبر GitHub Actions
 
 ```bash
