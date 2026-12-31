@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.soura.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.soura.app"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// Build the Rust core with cargo-ndk and copy the .so files into jniLibs.
+def cargoBuild = tasks.register('cargoBuild', Exec) {
+    workingDir new File(rootProject.projectDir, 'core')
+    commandLine 'cargo', 'ndk',
+            '-t', 'arm64-v8a',
+            '-t', 'armeabi-v7a',
+            '-o', '../app/src/main/jniLibs',
+            'build', '--release'
+}
+
+tasks.named('preBuild').configure {
+    dependsOn cargoBuild
+}

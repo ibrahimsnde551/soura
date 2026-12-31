@@ -1,0 +1,17 @@
+[package]
+name = "soura_core"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "soura_core"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+jni = "0.21"
+
+[profile.release]
+opt-level = "z"
+lto = true
+panic = "abort"
+strip = true

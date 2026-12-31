@@ -1,0 +1,11 @@
+# Rust
+core/target/
+
+# Gradle / Android
+.gradle/
+build/
+app/build/
+local.properties
+app/src/main/jniLibs/
+*.iml
+.idea/
